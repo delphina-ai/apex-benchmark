@@ -1,0 +1,26 @@
+# Checks that run on every `git commit`. Set up once per clone with:
+#   uv run pre-commit install
+# Run them by hand on every file with:
+#   uv run pre-commit run --all-files
+#
+# Each hook runs the tool pinned in uv.lock, so the commit check and
+# `uv run ruff` / `uv run pyright` always agree.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        language: system
+        entry: uv run ruff check --fix --exit-non-zero-on-fix
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        language: system
+        entry: uv run ruff format
+        types_or: [python, pyi]
+      - id: pyright
+        name: pyright
+        language: system
+        entry: uv run pyright
+        types: [python]
+        pass_filenames: false
